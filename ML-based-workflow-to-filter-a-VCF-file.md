@@ -20,7 +20,7 @@ This pipeline needs to be run in different stages
 1. Recursive Feature Elimination (RFE) stage (optional).
 This pipeline uses the Scikit-learn RFE implementation and it works by recursively removing features (annotations), building a logistic regression model using the remaining attributes and calculating the model accuracy. RFE is able to work out the combination of n attributes that contribute most to the prediction.
 2. Training the ML model for the SNPs and INDELs independently.
-3. Applying the fitted model generated in step 2 trained model on the VCF that you want to filter.
+3. Applying the fitted model generated in step 2 on the VCF that you want to filter.
 
 ### Docker
 The best way of running the different stages listed above is by using the following Docker image:
@@ -39,18 +39,18 @@ This workflow is implemented in the script named [rfe.nf](https://github.com/elo
 nextflow -C filter.config run rfe.nf --vcf file.vcf.gz --vt snps --true_cs true_cs.vcf.gz --no_feats 4 --outfile select_feats.txt
 ```
 #### Parameters
-##### --vcf
-Used to specify the input VCF file.
-##### --vt
-Type of variant used in the analysis. Poss1ible values are 'snps'/'indels'/'both'.
-##### --true_cs
-Used to specify the gold-standard VCF file.
-##### --no_feats
-Number of features (variant annotations) to be selected using RFE.
-##### --outfile
-Output file name
-##### --outdir
-Name of the directory used for saving the output files of this pipeline. Default: results/'
+**--vcf**.  
+Used to specify the input VCF file.  
+**--vt**.  
+Type of variant used in the analysis. Poss1ible values are 'snps'/'indels'/'both'.  
+**--true_cs**.  
+Used to specify the gold-standard VCF file.  
+**--no_feats**.  
+Number of features (variant annotations) to be selected using RFE.  
+**--outfile**.  
+Output file name.  
+**--outdir**.  
+Name of the directory used for saving the output files of this pipeline. Default: results/'.  
 
 ## Train the ML model for SNPs and INDELs
 
@@ -62,19 +62,18 @@ This workflow is implemented in the script named [train.nf](https://github.com/e
 nextflow -C filter.config run train.nf --vcf file.vcf.gz --vt snps --true_cs true_cs.vcf.gz --annotations '%CHROM\t%POS\t%INFO/DP\t%INFO/FS\n' --outprefix out.model
 ```
 #### Parameters
-##### --vcf
-Used to specify the input VCF file.
-##### --vt
-Type of variant used in the analysis. Possible values are 'snps'/'indels'/'both'.
-##### --true_cs
-Used to specify the gold-standard VCF file.
-##### --annotations
-String containing the annotations to use for training the model
-##### --outdir
-Name of the directory used for saving the output files of this pipeline. Default: results/'
-##### --outprefix
-Prefix used for output file name
-
+**--vcf**.  
+Used to specify the input VCF file.  
+**--vt**.  
+Type of variant used in the analysis. Possible values are 'snps'/'indels'/'both'.  
+**--true_cs**.  
+Used to specify the gold-standard VCF file.  
+**--annotations**.  
+String containing the annotations to use for training the model.  
+**--outdir**.  
+Name of the directory used for saving the output files of this pipeline. Default: results/'.  
+**--outprefix**.  
+Prefix used for output file name.  
 ### Output
 This workflow generates two output files:
 * outprefix.sav

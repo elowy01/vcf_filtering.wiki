@@ -22,13 +22,14 @@ This pipeline uses the Scikit-learn RFE implementation and it works by recursive
 2. Training the ML model for the SNPs and INDELs independently.
 3. Applying the fitted model generated in step 2 trained model on the VCF that you want to filter.
 
-## Recursive feature elimination (RFE)
 ### Docker
-The best way of running this pipeline is by using the following Docker image:
+The best way of running the different stages listed above is by using the following Docker image:
 https://hub.docker.com/repository/docker/elowy01/classifier_filtering
 
 ### Nextflow configuration file
-The configuration file that can be used with this pipeline can be found [here](https://github.com/elowy01/vcf_filtering/blob/master/nf_config/filter.config)
+The configuration file used to run the different stages listed above can be found [here](https://github.com/elowy01/vcf_filtering/blob/master/nf_config/filter.config)
+
+## Recursive feature elimination (RFE)
 
 ### Nextflow workflow
 This workflow is implemented in the script named [rfe.nf](https://github.com/elowy01/vcf_filtering/blob/master/bin/rfe.nf)

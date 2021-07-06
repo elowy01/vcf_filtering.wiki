@@ -65,7 +65,7 @@ nextflow -C filter.config run train.nf --vcf file.vcf.gz --vt snps --true_cs tru
 ##### --vcf
 Used to specify the input VCF file.
 ##### --vt
-Type of variant used in the analysis. Poss1ible values are 'snps'/'indels'/'both'.
+Type of variant used in the analysis. Possible values are 'snps'/'indels'/'both'.
 ##### --true_cs
 Used to specify the gold-standard VCF file.
 ##### --annotations

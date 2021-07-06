@@ -42,7 +42,7 @@ nextflow -C filter.config run rfe.nf --vcf file.vcf.gz --vt snps --true_cs true_
 **--vcf**.  
 Used to specify the input VCF file.  
 **--vt**.  
-Type of variant used in the analysis. Poss1ible values are 'snps'/'indels'/'both'.  
+Type of variant used in the analysis. Possible values are 'snps'/'indels'/'both'.  
 **--true_cs**.  
 Used to specify the gold-standard VCF file.  
 **--no_feats**.  
@@ -109,5 +109,11 @@ Name of the directory used for saving the output files of this pipeline. Default
 **--outprefix**.  
 Prefix used for output file name.  
 ### Output
-The workflow generates a tabix-indexed compressed VCF file with the following information added to the variant type used with the ```--vt``` parameter:
-* The ```FILTER``` column in the VCF fill contain either : ```ML_FILT``` if the probability of the variant being a true positive is below the ```--cutoff`` or ```PASS``` otherwise.
+The workflow generates a tabix-indexed compressed VCF file with the following information added to the variant type specified with the ```--vt``` parameter:
+* The ```FILTER``` column in the VCF will contain:  
+```ML_FILT``` if the probability of the variant being a true positive is below the ```--cutoff``` or ```PASS``` otherwise.
+* An ```INFO``` field named ```prob_TP```:  
+Containing the probability of being a true positive.  
+
+**Note:**.  
+The variants not selected with the ```--vt``` parameter will be left intact

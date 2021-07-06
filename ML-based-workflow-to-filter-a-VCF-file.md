@@ -76,10 +76,8 @@ Name of the directory used for saving the output files of this pipeline. Default
 Prefix used for output file name.  
 ### Output
 This workflow generates two output files:
-* outprefix.sav
-
+* outprefix.sav.  
 Serialized logistic regression model to be used with the [apply.nf](https://github.com/elowy01/vcf_filtering/blob/master/bin/train.nf) workflow
-* outprefix.score
-
+* outprefix.score.   
 Model score
 

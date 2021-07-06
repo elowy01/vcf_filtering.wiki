@@ -51,3 +51,36 @@ Number of features (variant annotations) to be selected using RFE.
 Output file name
 ##### --outdir
 Name of the directory used for saving the output files of this pipeline. Default: results/'
+
+## Train the ML model for SNPs and INDELs
+
+### Nextflow workflow
+This workflow is implemented in the script named [train.nf](https://github.com/elowy01/vcf_filtering/blob/master/bin/train.nf)
+
+### Usage
+```
+nextflow -C filter.config run train.nf --vcf file.vcf.gz --vt snps --true_cs true_cs.vcf.gz --annotations '%CHROM\t%POS\t%INFO/DP\t%INFO/FS\n' --outprefix out.model
+```
+#### Parameters
+##### --vcf
+Used to specify the input VCF file.
+##### --vt
+Type of variant used in the analysis. Poss1ible values are 'snps'/'indels'/'both'.
+##### --true_cs
+Used to specify the gold-standard VCF file.
+##### --annotations
+String containing the annotations to use for training the model
+##### --outdir
+Name of the directory used for saving the output files of this pipeline. Default: results/'
+##### --outprefix
+Prefix used for output file name
+
+### Output
+This workflow generates two output files:
+* outprefix.sav
+
+Serialized logistic regression model to be used with the [apply.nf](https://github.com/elowy01/vcf_filtering/blob/master/bin/train.nf) workflow
+* outprefix.score
+
+Model score
+

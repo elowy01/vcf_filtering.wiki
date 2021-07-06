@@ -41,3 +41,6 @@ Number of features (variant annotations) to be selected using RFE.
 Output file name
 ##### --outdir
 Name of the directory used for saving the output files of this pipeline. Default: results/'
+
+#### Docker
+The best way of running this pipeline is by using the following Docker image:

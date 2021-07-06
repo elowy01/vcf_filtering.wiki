@@ -26,5 +26,18 @@ This pipeline uses the Scikit-learn RFE implementation and it works by recursive
 ### Recursive feature elimination (RFE)
 This stage is run by doing:
 ```
-nextflow -C normalization.config run normalization.nf --vcf file.vcf.gz --vt [snps|indels]
+nextflow -C filter.config run rfe.nf --vcf file.vcf.gz --vt snps --true_cs true_cs.vcf.gz --no_feats 4 --outfile select_feats.txt
 ```
+#### Parameters
+##### --vcf
+Used to specify the input VCF file.
+##### --vt
+Type of variant used in the analysis. Poss1ible values are 'snps'/'indels'/'both'.
+##### --true_cs
+Used to specify the gold-standard VCF file.
+##### --no_feats
+Number of features (variant annotations) to be selected using RFE.
+##### --outfile
+Output file name
+##### --outdir
+Name of the directory used for saving the output files of this pipeline. Default: results/'

@@ -81,3 +81,33 @@ Serialized logistic regression model to be used with the [apply.nf](https://gith
 * outprefix.score.   
 Model score
 
+## Apply the model
+This stage will use the outprefix.sav model generated in the previous stage
+
+### Nextflow workflow
+This workflow is implemented in the script named [apply.nf](https://github.com/elowy01/vcf_filtering/blob/master/bin/apply.nf)
+
+### Usage
+```
+nextflow -C filter.config run apply.nf --vcf file.vcf.gz --model file.sav --cutoff 0.95 --annotations \'%CHROM\t%POS\t%INFO/DP\t%INFO/FS\n\' --vt snps --chr chr20 --outprefix out
+```
+#### Parameters
+**--vcf**.  
+Used to specify the input VCF file.  
+**--model**.  
+Serialized logistic regression model obtained using the [train.nf](https://github.com/elowy01/vcf_filtering/blob/master/bin/train.nf) workflow.  
+**--cutoff**.  
+Sensitivity cutoff value used in the filtering.  
+**--annotations**.  
+String containing the annotations that were used for training the model.  
+**--vt**.  
+Type of variant used in the analysis. Possible values are 'snps'/'indels'/'both'.  
+**--chr**.  
+Chromosome to be analyzed.  
+**--outdir**.  
+Name of the directory used for saving the output files of this pipeline. Default: results/'.  
+**--outprefix**.  
+Prefix used for output file name.  
+### Output
+The workflow generates a tabix-indexed compressed VCF file with the following information added to the variant type used with the ```--vt``` parameter:
+* The ```FILTER``` column in the VCF fill contain either : ```ML_FILT``` if the probability of the variant being a true positive is below the ```--cutoff`` or ```PASS``` otherwise.

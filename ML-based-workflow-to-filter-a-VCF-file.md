@@ -21,3 +21,10 @@ This pipeline needs to be run in different stages
 This pipeline uses the Scikit-learn RFE implementation and it works by recursively removing features (annotations), building a logistic regression model using the remaining attributes and calculating the model accuracy. RFE is able to work out the combination of n attributes that contribute most to the prediction.
 2. Training the ML model for the SNPs and INDELs independently.
 3. Applying the fitted model generated in step 2 trained model on the VCF that you want to filter.
+
+## Usage
+### Recursive feature elimination (RFE)
+This stage is run by doing:
+```
+nextflow -C normalization.config run normalization.nf --vcf file.vcf.gz --vt [snps|indels]
+```

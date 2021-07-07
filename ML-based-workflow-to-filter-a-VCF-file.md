@@ -109,7 +109,7 @@ Name of the directory used for saving the output files of this pipeline. Default
 **--outprefix**.  
 Prefix used for output file name.  
 ### Output
-The workflow generates a tabix-indexed compressed VCF file with the following information added to the variant type specified with the ```--vt``` parameter:
+The workflow generates a tabix-indexed compressed VCF file only for the chromosome specified using the ```--chr``` parameter with the following information added to the variant type specified with the ```--vt``` parameter:
 * The ```FILTER``` column in the VCF will contain:  
 ```ML_FILT``` if the probability of the variant being a true positive is below the ```--cutoff``` or ```PASS``` otherwise.
 * An ```INFO``` field named ```prob_TP```:  

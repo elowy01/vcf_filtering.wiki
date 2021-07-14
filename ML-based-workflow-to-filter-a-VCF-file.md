@@ -44,9 +44,9 @@ Used to specify the input VCF file.
 **--vt**.  
 Type of variant used in the analysis. Possible values are 'snps'/'indels'/'both'.  
 **--true_cs**.  
-Used to specify the gold-standard VCF file.
+Used to specify the gold-standard VCF file.  
 **--annotations**.  
-String containing the annotation profile between which the desired number of features will be selected.
+String containing the annotation profile between which the desired number of features will be selected.  
 **--no_feats**.  
 Number of features (variant annotations) to be selected using RFE.  
 **--outfile**.  

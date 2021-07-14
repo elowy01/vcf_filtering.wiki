@@ -36,7 +36,7 @@ This workflow is implemented in the script named [rfe.nf](https://github.com/elo
 
 ### Usage
 ```
-nextflow -C filter.config run rfe.nf --vcf file.vcf.gz --vt snps --true_cs true_cs.vcf.gz --no_feats 4 --outfile select_feats.txt
+nextflow -C filter.config run rfe.nf --vcf file.vcf.gz --vt snps --true_cs true_cs.vcf.gz --annotations '%CHROM\t%POS\t%INFO/DP\t%INFO/FS\n' --no_feats 4 --outfile select_feats.txt
 ```
 #### Parameters
 **--vcf**.  
@@ -44,7 +44,9 @@ Used to specify the input VCF file.
 **--vt**.  
 Type of variant used in the analysis. Possible values are 'snps'/'indels'/'both'.  
 **--true_cs**.  
-Used to specify the gold-standard VCF file.  
+Used to specify the gold-standard VCF file.
+**--annotations**.  
+String containing the annotation profile between which the desired number of features will be selected.
 **--no_feats**.  
 Number of features (variant annotations) to be selected using RFE.  
 **--outfile**.  

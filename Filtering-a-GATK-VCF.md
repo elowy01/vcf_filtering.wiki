@@ -50,10 +50,25 @@ The important bit here is the line with the selected features, which will be use
 This step is quite similar to the one followed with SNPs.
 
 Execute the following command:
+nextflow -C rfe.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --vt indels --true_cs NA12878.giab.INDEL.chr20.non_valid.reheaded.vcf.gz --annotations '%CHROM\t%POS\t%INFO/AC\t%INFO/AF\t%INFO/AN\t%INFO/BaseQRankSum\t%INFO/DP\t%INFO/ExcessHet\t%INFO/FS\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/MQRankSum\t%INFO/QD\t%INFO/ReadPosRankSum\t%INFO/SOR\n'
+ --no_feats 10 --outfile chr20_selected_feats.txt 
 
+The output can be found in the folder named results/
 
+cat selected_feats.txt
+Number of features: 10
+Selected Features: [False  True False False  True  True  True False  True  True  True False
+  True  True False  True]
+Feature Ranking: [5 1 7 3 1 1 1 4 1 1 1 6 1 1 2 1]
+The selected features are:Index(['[4]AF', '[7]DP', '[8]ExcessHet', '[9]FS', '[11]MLEAC', '[12]MLEAF',
+       '[13]MQ', '[15]MQRankSum', '[16]QD', '[18]SOR'],
+      dtype='object')
+All features are:Index(['[3]AC', '[4]AF', '[5]AN', '[6]BaseQRankSum', '[7]DP', '[8]ExcessHet',
+       '[9]FS', '[10]InbreedingCoeff', '[11]MLEAC', '[12]MLEAF', '[13]MQ',
+       '[14]MQ0', '[15]MQRankSum', '[16]QD', '[17]ReadPosRankSum', '[18]SOR'],
+      dtype='object')
 
-
+Again, the important line here contains the selectec features, which will be used for training the model.
 
 
 

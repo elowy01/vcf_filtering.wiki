@@ -102,4 +102,8 @@ with its associated score.
 cat lc_bams.gatk.20170320.NA12878.chr20.indels.score
 Score for the logistic regression fitted model is: 0.9141425147090869
 
+# Step 3. Apply the fitted model on the VCF
+This step uses the apply.nf workflow and will apply the model obtained using train.nf on the VCF that will be filtered. The apply.nf pipeline needs to be run twice, one with the fitted model obtained using the snps and the other with the model derived from the indels.
+It will generated two VCF files, one with the filtered SNPs and the other with the filtered indels.
+
 

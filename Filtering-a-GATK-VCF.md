@@ -106,4 +106,8 @@ Score for the logistic regression fitted model is: 0.9141425147090869
 This step uses the apply.nf workflow and will apply the model obtained using train.nf on the VCF that will be filtered. The apply.nf pipeline needs to be run twice, one with the fitted model obtained using the snps and the other with the model derived from the indels.
 It will generated two VCF files, one with the filtered SNPs and the other with the filtered indels.
 
+## Filtering the SNPs
+Enter following command:
+nextflow run apply.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --chr chr20 --vt snps --annotations '%CHROM\t%POS\t%INFO/AF\t%INFO/ExcessHet\t%INFO/FS\t%INFO/HaplotypeScore\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/QD\t%INFO/SOR\n' --model lc_bams.gatk.20170320.NA12878.chr20.snps.sav --cutoff 0.10 --outprefix lc_bams.gatk.20170320.NA12878.chr20.filt.snps
 
+Where the --model parameter points to the model obtained using the train.nf pipeline with the SNPs, --chr specifies the chromosome that will be analysed 

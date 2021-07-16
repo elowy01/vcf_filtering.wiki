@@ -29,7 +29,20 @@ nextflow run rfe.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --vt 
 
 Where you can see that the --annotations parameter contains the annotations obtained for snps in the previous section and --no_feats set the number of features (variant annotations) that will be selected. 
 
-You will see a folder named results/ containing a file named
+You will see a folder named results/ containing a file named selected_feats.txt with the following contents:
+Number of features: 10
+Selected Features: [False False False  True  True  True  True  True  True  True  True False
+  True False  True False]
+Feature Ranking: [6 4 5 1 1 1 1 1 1 1 1 2 1 3 1 7]
+The selected features are:Index(['[6]ExcessHet', '[7]FS', '[8]HaplotypeScore', '[9]InbreedingCoeff',
+       '[10]MLEAC', '[11]MLEAF', '[12]MQ', '[13]MQ0', '[15]QD', '[17]SOR'],
+      dtype='object')
+All features are:Index(['[3]BaseQRankSum', '[4]DP', '[5]Dels', '[6]ExcessHet', '[7]FS',
+       '[8]HaplotypeScore', '[9]InbreedingCoeff', '[10]MLEAC', '[11]MLEAF',
+       '[12]MQ', '[13]MQ0', '[14]MQRankSum', '[15]QD', '[16]ReadPosRankSum',
+       '[17]SOR', '[18]DB'],
+      dtype='object')
+The important bit here is the line with the selected features, 
 
 
 

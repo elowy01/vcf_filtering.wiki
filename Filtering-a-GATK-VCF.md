@@ -25,24 +25,36 @@ We see a column containing the semicolon separated INDEL annotations. We will ne
 ## Running rfe.nf with SNPs
 
 Execute the following command:
-nextflow run rfe.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --vt snps --annotations '%CHROM\t%POS\t%INFO/BaseQRankSum\t%INFO/DP\t%INFO/Dels\t%INFO/ExcessHet\t%INFO/FS\t%INFO/HaplotypeScore\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/MQRankSum\t%INFO/QD\t%INFO/ReadPosRankSum\t%INFO/SOR\t%INFO/DB\n' --true_cs NA12878.giab.SNP.chr20.non_valid.reheaded.vcf.gz --no_feats 10 --outfile selected_feats.txt 
+nextflow run rfe.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --vt snps --annotations '
+%CHROM\t%POS\t%INFO/AC\t%INFO/AF\t%INFO/AN\t%INFO/BaseQRankSum\t%INFO/DP\t%INFO/Dels\t%INFO/ExcessHet\t%INFO/FS\t%INFO/HaplotypeScore\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/MQRankSum\t%INFO/QD\t%INFO/ReadPosRankSum\t%INFO/SOR\t%INFO/DB\n' --true_cs NA12878.giab.SNP.chr20.non_valid.reheaded.vcf.gz --no_feats 10 --outfile selected_feats.txt 
 
 Where you can see that the --annotations parameter contains the annotations obtained for snps in the previous section and --no_feats set the number of features (variant annotations) that will be selected. 
 
 You will see a folder named results/ containing a file named selected_feats.txt with the following contents:
 Number of features: 10
-Selected Features: [False False False  True  True  True  True  True  True  True  True False
-  True False  True False]
-Feature Ranking: [6 4 5 1 1 1 1 1 1 1 1 2 1 3 1 7]
-The selected features are:Index(['[6]ExcessHet', '[7]FS', '[8]HaplotypeScore', '[9]InbreedingCoeff',
-       '[10]MLEAC', '[11]MLEAF', '[12]MQ', '[13]MQ0', '[15]QD', '[17]SOR'],
+Selected Features: [False  True False False False False  True False  True  True  True  True
+  True  True False  True False  True False]
+Feature Ranking: [ 7  1  9  8  4  6  1  3  1  1  1  1  1  1  2  1  5  1 10]
+The selected features are:Index(['[4]AF', '[9]ExcessHet', '[11]HaplotypeScore', '[12]InbreedingCoeff',
+       '[13]MLEAC', '[14]MLEAF', '[15]MQ', '[16]MQ0', '[18]QD', '[20]SOR'],
       dtype='object')
-All features are:Index(['[3]BaseQRankSum', '[4]DP', '[5]Dels', '[6]ExcessHet', '[7]FS',
-       '[8]HaplotypeScore', '[9]InbreedingCoeff', '[10]MLEAC', '[11]MLEAF',
-       '[12]MQ', '[13]MQ0', '[14]MQRankSum', '[15]QD', '[16]ReadPosRankSum',
-       '[17]SOR', '[18]DB'],
+All features are:Index(['[3]AC', '[4]AF', '[5]AN', '[6]BaseQRankSum', '[7]DP', '[8]Dels',
+       '[9]ExcessHet', '[10]FS', '[11]HaplotypeScore', '[12]InbreedingCoeff',
+       '[13]MLEAC', '[14]MLEAF', '[15]MQ', '[16]MQ0', '[17]MQRankSum',
+       '[18]QD', '[19]ReadPosRankSum', '[20]SOR', '[21]DB'],
       dtype='object')
-The important bit here is the line with the selected features, 
+
+The important bit here is the line with the selected features, which will be used with the nextflow pipeline to train the ML model used for filtering.
+
+## Running rfe.nf with INDELs
+This step is quite similar to the one followed with SNPs.
+
+Execute the following command:
+
+
+
+
+
 
 
 

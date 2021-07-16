@@ -14,6 +14,7 @@ chr20   60341   .       C       A       5150.78 .       AC=1;AF=0.064;AN=2;BaseQ
 
 We see a column containing the semicolon separated SNP annotations. We will need them with rfe.nf 
 
+
 For the indels we use bcftools view to see a few indels:
 bcftools view -H -v indels lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz |head -n 2
 chr20   60975   .       A       ACGTGG  33128.3 .       AC=1;AF=0.107;AN=2;BaseQRankSum=3.98;DP=86500;ExcessHet=122.51;FS=0;InbreedingCoeff=-0.1197;MLEAC=553;MLEAF=0.104;MQ=35.64;MQ0=0;MQRankSum=-27.139;QD=6.32;ReadPosRankSum=-1.267;SOR=0.697  GT:AD:DP:GQ:PL  0/1:12,1:16:43:43,0,876
@@ -21,8 +22,14 @@ chr20   61162   .       T       TCCATG  65793   .       AC=1;AF=0.144;AN=2;BaseQ
 
 We see a column containing the semicolon separated INDEL annotations. We will need them with rfe.nf
 
+## Running rfe.nf with SNPs
 
-]
+Execute the following command:
+nextflow run rfe.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --vt snps --annotations '%CHROM\t%POS\t%INFO/BaseQRankSum\t%INFO/DP\t%INFO/Dels\t%INFO/ExcessHet\t%INFO/FS\t%INFO/HaplotypeScore\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/MQRankSum\t%INFO/QD\t%INFO/ReadPosRankSum\t%INFO/SOR\t%INFO/DB\n' --true_cs NA12878.giab.SNP.chr20.non_valid.reheaded.vcf.gz --no_feats 10 --outfile selected_feats.txt 
+
+Where you can see that the --annotations parameter contains the annotations obtained for snps in the previous section and --no_feats set the number of features (variant annotations) that will be selected. 
+
+You will see a folder named results/ containing a file named
 
 
 

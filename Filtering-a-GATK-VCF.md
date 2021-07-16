@@ -68,8 +68,38 @@ All features are:Index(['[3]AC', '[4]AF', '[5]AN', '[6]BaseQRankSum', '[7]DP', '
        '[14]MQ0', '[15]MQRankSum', '[16]QD', '[17]ReadPosRankSum', '[18]SOR'],
       dtype='object')
 
-Again, the important line here contains the selectec features, which will be used for training the model.
+Again, the important line here contains the selected features, which will be used for training the model.
 
+# Step 2. Running [train.nf]()
+This step needs to run independently with SNPs and INDELs, to generated two different fitted models, one for snps and the other for INDELs, that will be used in the filtering.
 
+## Training the model for filtering SNPs
+We need the selected variant annotations obtained in the RFE step run before. The RFE step can be skipped if you already know the set of annotations to use to train the model.
+
+Enter the following command:
+nextflow train.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --vt snps --true_cs NA12878.giab.SNP.chr20.non_valid.reheaded.vcf.gz --annotations '%CHROM\t%POS\t%INFO/AF\t%INFO/ExcessHet\t%INFO/FS\t%INFO/HaplotypeScore\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/QD\t%INFO/SOR\n' --outprefix lc_bams.gatk.20170320.NA12878.chr20.snps
+
+You will see a folder named results/ containing two files:
+lc_bams.gatk.20170320.NA12878.chr20.snps.sav
+lc_bams.gatk.20170320.NA12878.chr20.snps.score
+
+The lc_bams.gatk.20170320.NA12878.chr20.snps.sav file contains the fitted model to be used in the filtering step and lc_bams.gatk.20170320.NA12878.chr20.snps.score contains an estimated score of the model.
+
+cat lc_bams.gatk.20170320.NA12878.chr20.snps.score
+Score for the logistic regression fitted model is: 0.9083441418071768
+
+## Training the model for filtering INDELs
+We need to run the train.nf pipeline with INDELs by executing the following command:
+nextflow -C run train.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --vt indels --true_cs NA12878.giab.INDEL.chr20.non_valid.reheaded.vcf.gz --annotations '%CHROM\t%POS\t%INFO/AF\t%INFO/DP\t%INFO/ExcessHet\t%INFO/FS\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQRankSum\t%INFO/QD\t%INFO/ReadPosRankSum\t%INFO/SOR\n' --outprefix lc_bams.gatk.20170320.NA12878.chr20.indels
+
+Again, we see a folder named results/ with the output files:
+lc_bams.gatk.20170320.NA12878.chr20.indels.sav 
+lc_bams.gatk.20170320.NA12878.chr20.indels.score
+
+With the serialized fitted model that can be used for filtering the indels and a file named lc_bams.gatk.20170320.NA12878.chr20.indels.score
+with its associated score.
+
+cat lc_bams.gatk.20170320.NA12878.chr20.indels.score
+Score for the logistic regression fitted model is: 0.9141425147090869
 
 

@@ -110,4 +110,9 @@ It will generated two VCF files, one with the filtered SNPs and the other with t
 Enter following command:
 nextflow run apply.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --chr chr20 --vt snps --annotations '%CHROM\t%POS\t%INFO/AF\t%INFO/ExcessHet\t%INFO/FS\t%INFO/HaplotypeScore\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/QD\t%INFO/SOR\n' --model lc_bams.gatk.20170320.NA12878.chr20.snps.sav --cutoff 0.10 --outprefix lc_bams.gatk.20170320.NA12878.chr20.filt.snps
 
-Where the --model parameter points to the model obtained using the train.nf pipeline with the SNPs, --chr specifies the chromosome that will be analysed. --annotations is a string containing the same variant annotations that were used to train the model, The --model parameter will point to the file containing the model generated using train.nf.
+Where the --model parameter points to the model obtained using the train.nf pipeline with the SNPs, --chr specifies the chromosome that will be analysed. --annotations is a string containing the same variant annotations that were used to train the model, the --model parameter will point to the file containing the model generated using train.nf and finally, the --cutoff parameter is used to set the threshold value for the filtering. The higher the value, the more variants will be filtered out.
+
+After running the apply.nf workflow, you will see a folder named results/ containing the filtered VCF along its index file.
+
+If you have a look to this file using bcftools:
+

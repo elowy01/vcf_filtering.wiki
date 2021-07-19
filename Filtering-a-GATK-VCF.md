@@ -97,12 +97,13 @@ lc_bams.gatk.20170320.NA12878.chr20.snps.score
 The `lc_bams.gatk.20170320.NA12878.chr20.snps.sav` file contains the fitted model to be used in the filtering step and `lc_bams.gatk.20170320.NA12878.chr20.snps.score` contains an estimated score of the model.
 ```
 $ cat lc_bams.gatk.20170320.NA12878.chr20.snps.score
-Score for the logistic regression fitted model is: 0.9083441418071768
+Score for the logistic regression fitted model is: 0.9079904099359353
 ```
 ## Training the model for filtering INDELs
 We need to run the train.nf pipeline with INDELs by executing the following command:
 ```
-nextflow -C run train.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --vt indels --true_cs NA12878.giab.INDEL.chr20.non_valid.reheaded.vcf.gz --annotations '%CHROM\t%POS\t%INFO/AF\t%INFO/DP\t%INFO/ExcessHet\t%INFO/FS\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQRankSum\t%INFO/QD\t%INFO/ReadPosRankSum\t%INFO/SOR\n' --outprefix lc_bams.gatk.20170320.NA12878.chr20.indels
+nextflow -C run train.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --vt indels --true_cs NA12878.giab.INDEL.chr20.non_valid.reheaded.vcf.gz --annotations '%CHROM\t%POS\t%INFO/AF\t%INFO/DP\t%INFO/\
+ExcessHet\t%INFO/FS\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQRankSum\t%INFO/QD\t%INFO/SOR\n' --outprefix lc_bams.gatk.20170320.NA12878.chr20.indels
 ```
 Again, we see a folder named `results/` with the output files:
 ```
@@ -113,7 +114,7 @@ With the serialized fitted model that can be used for filtering the indels and a
 with its associated score.
 ```
 $ cat lc_bams.gatk.20170320.NA12878.chr20.indels.score
-Score for the logistic regression fitted model is: 0.9141425147090869
+Score for the logistic regression fitted model is: 0.907823055131837
 ```
 # Step 3. Apply the fitted model on the VCF
 This step uses the apply.nf workflow and will apply the model obtained using train.nf on the VCF that will be filtered. The apply.nf pipeline needs to be run twice, one with the fitted model obtained using the snps and the other with the model derived from the indels.
@@ -122,11 +123,25 @@ It will generated two VCF files, one with the filtered SNPs and the other with t
 ## Filtering the SNPs
 Enter following command:
 ```
-nextflow run apply.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --chr chr20 --vt snps --annotations '%CHROM\t%POS\t%INFO/AF\t%INFO/ExcessHet\t%INFO/FS\t%INFO/HaplotypeScore\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/QD\t%INFO/SOR\n' --model lc_bams.gatk.20170320.NA12878.chr20.snps.sav --cutoff 0.10 --outprefix lc_bams.gatk.20170320.NA12878.chr20.filt.snps
+nextflow run apply.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --chr chr20 --vt snps --annotations '%CHROM\t%POS\t%INFO/AF\t%INFO/ExcessHet\t%INFO/HaplotypeScore\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/QD\t%INFO/SOR\n' --model lc_bams.gatk.20170320.NA12878.chr20.snps.sav --cutoff 0.10 --outprefix lc_bams.gatk.20170320.NA12878.chr20.filt.snps
 ```
 Where the `--model` parameter points to the model obtained using the train.nf pipeline with the SNPs, `--chr` specifies the chromosome that will be analysed. `--annotations` is a string containing the same variant annotations that were used to train the model, the --model parameter will point to the file containing the model generated using train.nf and finally, the `--cutoff` parameter is used to set the threshold value for the filtering. The higher the value, the more variants will be filtered out.
 
 After running the apply.nf workflow, you will see a folder named `results/` containing the filtered VCF along its index file.
 
 If you have a look to this file using bcftools:
+```
+$ bcftools view -H lc_bams.gatk.20170320.NA12878.chr20.filt0.1.snps.vcf.gz |head -n 2
+chr20   60326   .       C       T       2500.15 MLFILT  AC=1;AF=0.06;AN=2;BaseQRankSum=36.33;DP=150160;Dels=0;ExcessHet=51.3251;FS=0;HaplotypeScore=22.4238;InbreedingCoeff=-0.0743;MLEAC=186;MLEAF=0.035;MQ=24.62;MQ0=64807;MQRankSum=-34.028;QD=0.17;ReadPosRankSum=19.868;SOR=1.075;prob_TP=0       GT:AD:DP:GQ:PL  0/1:24,3:27:12:12,0,116
+chr20   60341   .       C       A       5150.78 MLFILT  AC=1;AF=0.064;AN=2;BaseQRankSum=20.544;DP=128978;Dels=0.02;ExcessHet=44.0111;FS=2.302;HaplotypeScore=22.5048;InbreedingCoeff=-0.0764;MLEAC=238;MLEAF=0.045;MQ=26.51;MQ0=51694;MQRankSum=-0.595;QD=0.32;ReadPosRankSum=34.121;SOR=2.96;prob_TP=0        GT:AD:DP:GQ:PL  0/1:20,1:23:14:14,0,115
+```
+In this example, we see two SNPs that have been filtered as the 7th column, the `FILTER` column, shows. We can see also in the `INFO` column, that the probability of being a true positive `prob_TP` is 0 for both variants and hence these were discarded.
 
+We can also have a look to the SNPs that should be retained by doing:
+```
+$ bcftools view -H -f 'PASS' lc_bams.gatk.20170320.NA12878.chr20.filt0.1.snps.vcf.gz | head -n 2
+chr20   64013   .       G       C       10610.5 PASS    AC=1;AF=0.118;AN=2;BaseQRankSum=-4.179;DP=27076;Dels=0;ExcessHet=156.1;FS=1.093;HaplotypeScore=0.5371;InbreedingCoeff=-0.1406;MLEAC=518;MLEAF=0.098;MQ=57.59;MQ0=325;MQRankSum=-59.806;QD=2.49;ReadPosRankSum=-18.481;SOR=0.546;prob_TP=0.32   GT:AD:DP:GQ:PL  0/1:5,1:6:8:8,0,162
+chr20   64071   .       C       G       8947.51 PASS    AC=1;AF=0.114;AN=2;BaseQRankSum=18.408;DP=31936;Dels=0;ExcessHet=159.501;FS=2.807;HaplotypeScore=1.3691;InbreedingCoeff=-0.139;MLEAC=501;MLEAF=0.094;MQ=52.45;MQ0=2900;MQRankSum=-43.338;QD=2.16;ReadPosRankSum=9.796;SOR=0.534;prob_TP=0.1289 GT:AD:DP:GQ:PL  0/1:6,1:7:5:5,0,190
+I
+```
+Now, we can see the `PASS` label on the `FILTER` column

@@ -158,7 +158,13 @@ In this section we are going to use the apply.nf workflow with different `--cuto
 Wr have benchmarked our filtered SNP VCF in two types of genomic regions as defined by GIAB:
 * The [high-confidence regions](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/release/NA12878_HG001/latest/GRCh38/HG001_GRCh38_GIAB_highconf_CG-IllFB-IllGATKHC-Ion-10X-SOLID_CHROM1-X_v.3.3.2_highconf_nosomaticdel_noCENorHET7.bed)
 * All regions
-These are the results we have obtained:
+
+### High-confidence regions
+
+### All regions
 
 ## Benchmarking INDELs
 These are the results we have obtained for INDELs
+
+### High-confidence regions
+### All regions

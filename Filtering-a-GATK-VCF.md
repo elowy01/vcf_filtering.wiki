@@ -7,29 +7,35 @@ This step is optional and is used to select the variant annotations that contrib
 
 ## Getting the INFO field variant annotations from the VCF
 The first step will consist in getting from  lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz, all the INFO field annotations that GATK uses for annotating each variant type. So in the case of SNPs you can use [bcftools](http://samtools.github.io/bcftools/bcftools.html) view to select a few snps to get their annotations:
+```
 bcftools view -H -v snps lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz |head -n 2
 chr20   60326   .       C       T       2500.15 .       AC=1;AF=0.06;AN=2;BaseQRankSum=36.33;DP=150160;Dels=0;ExcessHet=51.3251;FS=0;HaplotypeScore=22.4238;InbreedingCoeff=-0.0743;MLEAC=186;MLEAF=0.035;MQ=24.62;MQ0=64807;MQRankSum=-34.028;QD=0.17;ReadPosRankSum=19.868;SOR=1.075  GT:AD:DP:GQ:PL  0/1:24,3:27:12:12,0,116
 chr20   60341   .       C       A       5150.78 .       AC=1;AF=0.064;AN=2;BaseQRankSum=20.544;DP=128978;Dels=0.02;ExcessHet=44.0111;FS=2.302;HaplotypeScore=22.5048;InbreedingCoeff=-0.0764;MLEAC=238;MLEAF=0.045;MQ=26.51;MQ0=51694;MQRankSum=-0.595;QD=0.32;ReadPosRankSum=34.121;SOR=2.96   GT:AD:DP:GQ:PL  0/1:20,1:23:14:14,0,115
+```
 
 We see a column containing the semicolon separated SNP annotations. We will need them with rfe.nf 
 
 
 For the indels we use bcftools view to see a few indels:
+```
 bcftools view -H -v indels lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz |head -n 2
 chr20   60975   .       A       ACGTGG  33128.3 .       AC=1;AF=0.107;AN=2;BaseQRankSum=3.98;DP=86500;ExcessHet=122.51;FS=0;InbreedingCoeff=-0.1197;MLEAC=553;MLEAF=0.104;MQ=35.64;MQ0=0;MQRankSum=-27.139;QD=6.32;ReadPosRankSum=-1.267;SOR=0.697  GT:AD:DP:GQ:PL  0/1:12,1:16:43:43,0,876
 chr20   61162   .       T       TCCATG  65793   .       AC=1;AF=0.144;AN=2;BaseQRankSum=-11.082;DP=58200;ExcessHet=2.14748e+09;FS=25.189;InbreedingCoeff=-0.1751;MLEAC=769;MLEAF=0.145;MQ=42.52;MQ0=0;MQRankSum=-63.962;QD=6.16;ReadPosRankSum=-26.781;SOR=4.449    GT:AD:DP:GQ:PL  0/1:6,1:7:59:59,0,357
-
+```
 We see a column containing the semicolon separated INDEL annotations. We will need them with rfe.nf
 
 ## Running rfe.nf with SNPs
 
 Execute the following command:
+```
 nextflow run rfe.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --vt snps --annotations '
 %CHROM\t%POS\t%INFO/AC\t%INFO/AF\t%INFO/AN\t%INFO/BaseQRankSum\t%INFO/DP\t%INFO/Dels\t%INFO/ExcessHet\t%INFO/FS\t%INFO/HaplotypeScore\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/MQRankSum\t%INFO/QD\t%INFO/ReadPosRankSum\t%INFO/SOR\t%INFO/DB\n' --true_cs NA12878.giab.SNP.chr20.non_valid.reheaded.vcf.gz --no_feats 10 --outfile selected_feats.txt 
+```
 
-Where you can see that the --annotations parameter contains the annotations obtained for snps in the previous section and --no_feats set the number of features (variant annotations) that will be selected. 
+Where you can see that the `--annotations` parameter contains the annotations obtained for snps in the previous section and `--no_feats` set the number of features (variant annotations) that will be selected. 
 
-You will see a folder named results/ containing a file named selected_feats.txt with the following contents:
+You will see a folder named `results/` containing a file named `selected_feats.txt` with the following contents:
+```
 Number of features: 10
 Selected Features: [False  True False False False False  True False  True  True  True  True
   True  True False  True False  True False]
@@ -42,18 +48,20 @@ All features are:Index(['[3]AC', '[4]AF', '[5]AN', '[6]BaseQRankSum', '[7]DP', '
        '[13]MLEAC', '[14]MLEAF', '[15]MQ', '[16]MQ0', '[17]MQRankSum',
        '[18]QD', '[19]ReadPosRankSum', '[20]SOR', '[21]DB'],
       dtype='object')
-
+```
 The important bit here is the line with the selected features, which will be used with the nextflow pipeline to train the ML model used for filtering.
 
 ## Running rfe.nf with INDELs
 This step is quite similar to the one followed with SNPs.
 
 Execute the following command:
+```
 nextflow -C rfe.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --vt indels --true_cs NA12878.giab.INDEL.chr20.non_valid.reheaded.vcf.gz --annotations '%CHROM\t%POS\t%INFO/AC\t%INFO/AF\t%INFO/AN\t%INFO/BaseQRankSum\t%INFO/DP\t%INFO/ExcessHet\t%INFO/FS\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/MQRankSum\t%INFO/QD\t%INFO/ReadPosRankSum\t%INFO/SOR\n'
  --no_feats 10 --outfile chr20_selected_feats.txt 
+```
 
-The output can be found in the folder named results/
-
+The output can be found in the folder named `results/`
+```
 cat selected_feats.txt
 Number of features: 10
 Selected Features: [False  True False False  True  True  True False  True  True  True False
@@ -66,7 +74,7 @@ All features are:Index(['[3]AC', '[4]AF', '[5]AN', '[6]BaseQRankSum', '[7]DP', '
        '[9]FS', '[10]InbreedingCoeff', '[11]MLEAC', '[12]MLEAF', '[13]MQ',
        '[14]MQ0', '[15]MQRankSum', '[16]QD', '[17]ReadPosRankSum', '[18]SOR'],
       dtype='object')
-
+```
 Again, the important line here contains the selected features, which will be used for training the model.
 
 # Step 2. Running [train.nf]()
@@ -76,42 +84,49 @@ This step needs to run independently with SNPs and INDELs, to generated two diff
 We need the selected variant annotations obtained in the RFE step run before. The RFE step can be skipped if you already know the set of annotations to use to train the model.
 
 Enter the following command:
+```
 nextflow train.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --vt snps --true_cs NA12878.giab.SNP.chr20.non_valid.reheaded.vcf.gz --annotations '%CHROM\t%POS\t%INFO/AF\t%INFO/ExcessHet\t%INFO/FS\t%INFO/HaplotypeScore\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/QD\t%INFO/SOR\n' --outprefix lc_bams.gatk.20170320.NA12878.chr20.snps
+```
 
 You will see a folder named results/ containing two files:
+```
 lc_bams.gatk.20170320.NA12878.chr20.snps.sav
 lc_bams.gatk.20170320.NA12878.chr20.snps.score
+```
 
-The lc_bams.gatk.20170320.NA12878.chr20.snps.sav file contains the fitted model to be used in the filtering step and lc_bams.gatk.20170320.NA12878.chr20.snps.score contains an estimated score of the model.
-
+The `lc_bams.gatk.20170320.NA12878.chr20.snps.sav` file contains the fitted model to be used in the filtering step and `lc_bams.gatk.20170320.NA12878.chr20.snps.score` contains an estimated score of the model.
+```
 cat lc_bams.gatk.20170320.NA12878.chr20.snps.score
 Score for the logistic regression fitted model is: 0.9083441418071768
-
+```
 ## Training the model for filtering INDELs
 We need to run the train.nf pipeline with INDELs by executing the following command:
+```
 nextflow -C run train.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --vt indels --true_cs NA12878.giab.INDEL.chr20.non_valid.reheaded.vcf.gz --annotations '%CHROM\t%POS\t%INFO/AF\t%INFO/DP\t%INFO/ExcessHet\t%INFO/FS\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQRankSum\t%INFO/QD\t%INFO/ReadPosRankSum\t%INFO/SOR\n' --outprefix lc_bams.gatk.20170320.NA12878.chr20.indels
-
-Again, we see a folder named results/ with the output files:
+```
+Again, we see a folder named `results/` with the output files:
+```
 lc_bams.gatk.20170320.NA12878.chr20.indels.sav 
 lc_bams.gatk.20170320.NA12878.chr20.indels.score
-
-With the serialized fitted model that can be used for filtering the indels and a file named lc_bams.gatk.20170320.NA12878.chr20.indels.score
+```
+With the serialized fitted model that can be used for filtering the indels and a file named `lc_bams.gatk.20170320.NA12878.chr20.indels.score`
 with its associated score.
-
+```
 cat lc_bams.gatk.20170320.NA12878.chr20.indels.score
 Score for the logistic regression fitted model is: 0.9141425147090869
-
+```
 # Step 3. Apply the fitted model on the VCF
 This step uses the apply.nf workflow and will apply the model obtained using train.nf on the VCF that will be filtered. The apply.nf pipeline needs to be run twice, one with the fitted model obtained using the snps and the other with the model derived from the indels.
 It will generated two VCF files, one with the filtered SNPs and the other with the filtered indels.
 
 ## Filtering the SNPs
 Enter following command:
+```
 nextflow run apply.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --chr chr20 --vt snps --annotations '%CHROM\t%POS\t%INFO/AF\t%INFO/ExcessHet\t%INFO/FS\t%INFO/HaplotypeScore\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/QD\t%INFO/SOR\n' --model lc_bams.gatk.20170320.NA12878.chr20.snps.sav --cutoff 0.10 --outprefix lc_bams.gatk.20170320.NA12878.chr20.filt.snps
+```
+Where the `--model` parameter points to the model obtained using the train.nf pipeline with the SNPs, `--chr` specifies the chromosome that will be analysed. `--annotations` is a string containing the same variant annotations that were used to train the model, the --model parameter will point to the file containing the model generated using train.nf and finally, the `--cutoff` parameter is used to set the threshold value for the filtering. The higher the value, the more variants will be filtered out.
 
-Where the --model parameter points to the model obtained using the train.nf pipeline with the SNPs, --chr specifies the chromosome that will be analysed. --annotations is a string containing the same variant annotations that were used to train the model, the --model parameter will point to the file containing the model generated using train.nf and finally, the --cutoff parameter is used to set the threshold value for the filtering. The higher the value, the more variants will be filtered out.
-
-After running the apply.nf workflow, you will see a folder named results/ containing the filtered VCF along its index file.
+After running the apply.nf workflow, you will see a folder named `results/` containing the filtered VCF along its index file.
 
 If you have a look to this file using bcftools:
 

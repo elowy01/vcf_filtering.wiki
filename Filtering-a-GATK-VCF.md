@@ -87,8 +87,7 @@ Enter the following command:
 ```
 nextflow train.nf --vcf gatk.NA12878.chr20.vcf.gz --vt snps --true_cs NA12878.giab.SNP.chr20.vcf.gz --annotations '%CHROM\t%POS\t%INFO/AF\t%INFO/ExcessHet\t%INFO/HaplotypeScore\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/QD\t%INFO/SOR\n' --outprefix gatk.NA12878.chr20.snps
 ```
-After running `train.nf`
-You will see a folder named results/ containing two files:
+After running `train.nf` you will see a folder named results/ containing two files:
 ```
 lc_bams.gatk.20170320.NA12878.chr20.snps.sav
 lc_bams.gatk.20170320.NA12878.chr20.snps.score

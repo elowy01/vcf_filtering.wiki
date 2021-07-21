@@ -75,19 +75,19 @@ All features are:Index(['[3]AC', '[4]AF', '[5]AN', '[6]BaseQRankSum', '[7]DP', '
        '[14]MQ0', '[15]MQRankSum', '[16]QD', '[17]ReadPosRankSum', '[18]SOR'],
       dtype='object')
 ```
-Again, the important line here contains the selected features, which will be used for training the model.
+Again, the important line here contains the selected features, which will be used for training the model for the indels.
 
-# Step 2. Running [train.nf]()
-This step needs to run independently with SNPs and INDELs, to generated two different fitted models, one for snps and the other for INDELs, that will be used in the filtering.
+# Step 2. Running [train.nf](https://github.com/elowy01/vcf_filtering/blob/master/bin/train.nf)
+This step needs to be run independently with the SNPs and indels and generates two different fitted models, one for the SNPs and the other for indels. These will be used in step 3 with the `apply.nf` workflow.
 
-## Training the model for filtering SNPs
-We need the selected variant annotations obtained in the RFE step run before. The RFE step can be skipped if you already know the set of annotations to use to train the model.
+## Training the model with SNPs
+We need the variant annotations obtained by running the RFE in step 1. However, this step can be skipped if you already know the set of annotations to train the model.
 
 Enter the following command:
 ```
-nextflow train.nf --vcf lc_bams.gatk.20170320.NA12878.chr20.ready.vcf.gz --vt snps --true_cs NA12878.giab.SNP.chr20.non_valid.reheaded.vcf.gz --annotations '%CHROM\t%POS\t%INFO/AF\t%INFO/ExcessHet\t%INFO/HaplotypeScore\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/QD\t%INFO/SOR\n' --outprefix lc_bams.gatk.20170320.NA12878.chr20.snps
+nextflow train.nf --vcf gatk.NA12878.chr20.vcf.gz --vt snps --true_cs NA12878.giab.SNP.chr20.vcf.gz --annotations '%CHROM\t%POS\t%INFO/AF\t%INFO/ExcessHet\t%INFO/HaplotypeScore\t%INFO/InbreedingCoeff\t%INFO/MLEAC\t%INFO/MLEAF\t%INFO/MQ\t%INFO/MQ0\t%INFO/QD\t%INFO/SOR\n' --outprefix gatk.NA12878.chr20.snps
 ```
-
+After running `train.nf`
 You will see a folder named results/ containing two files:
 ```
 lc_bams.gatk.20170320.NA12878.chr20.snps.sav
